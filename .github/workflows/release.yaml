@@ -115,5 +115,6 @@ jobs:
       - name: Push CHANGELOG changes
         uses: ad-m/github-push-action@v0.8.0
         with:
+          force_with_lease: true
           github_token: "${{ secrets.MY_FORK_PAT }}"
           branch: main
