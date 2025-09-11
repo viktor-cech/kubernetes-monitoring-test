@@ -2175,7 +2175,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: sum(rate(node_network_transmit_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}
   [5m]) * on(instance, job, cluster, pod) group_left(nodename) (node_uname_info) )
   by (job, nodename) + sum(rate(node_network_receive_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}[5m])
@@ -2215,7 +2216,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: avg(round((1 - (avg(irate(node_cpu_seconds_total{job=~"$job", mode="idle"}[5m])
   * on(instance, job, cluster, pod) group_left(nodename) (node_uname_info)) by (job,
   nodename) )) * 100))
@@ -2258,14 +2260,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: max(round((sum(node_filesystem_size_bytes{job=~"$job"} * on(instance, job, cluster,
   pod) group_left(nodename) (node_uname_info)) by (job, nodename, device) - sum(node_filesystem_free_bytes{job=~"$job"}
   * on(instance, job, cluster, pod) group_left(nodename) (node_uname_info)) by (job,
@@ -2309,9 +2312,10 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: avg(round((1 - sum by (job, nodename, cluster) (node_memory_MemAvailable_bytes{job=~"$job"}
   * on(instance, job, cluster, pod) group_left(nodename) (node_uname_info)) / sum
   by (job, nodename, cluster) (node_memory_MemTotal_bytes{job=~"$job"} * on(instance,
@@ -2839,7 +2843,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: Detail
-  url: /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 decimals: 0
 expr: bottomk(1, nginx_ingress_controller_ssl_expire_time_seconds{cluster="$cluster",
   %(job)s} - time()) OR on() vector(-100000000000000005366162204393472)
@@ -3147,7 +3152,8 @@ thresholds:
 
 <table><tr><th>Property</th><th>Value</th></tr><tr><td>alert</td><td><div class='my-pre'><code>customLables:
   alertgroup: HostApp
-expr: (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
+expr: (sum by (job, cluster) 
+  (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
   / sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   * 100) > 0 OR (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   + 100)
@@ -3618,9 +3624,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/cpuoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/cpuoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(round((1 - (avg(irate(node_cpu_seconds_total{cluster="$cluster", job=~"$job",
   mode="idle"}[5m]) * on(instance, pod) group_left(nodename) (master_uname_info))
   by (job, nodename) )) * 100))
@@ -3666,14 +3674,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/diskoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/diskoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: max(round((sum(node_filesystem_size_bytes{cluster="$cluster", job=~"$job"} *
   on(instance, pod) group_left(nodename) (master_uname_info)) by (job, nodename, device)
   - sum(node_filesystem_free_bytes{cluster="$cluster", job=~"$job"} * on(instance,
@@ -3721,9 +3730,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/networkoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/networkoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(sum(rate(node_network_transmit_errs_total{cluster="$cluster", job=~"$job",
   device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"} [5m]) * on(instance,
   pod) group_left(nodename) (master_uname_info) ) by (job, nodename) + sum(rate(node_network_receive_errs_total{cluster="$cluster",
@@ -3767,11 +3778,13 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/memoryoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/memoryoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: max(round((1 - sum by (job, nodename) (node_memory_MemAvailable_bytes{cluster="$cluster",
   job=~"$job"} * on(instance, pod) group_left(nodename) (master_uname_info)) / sum
   by (job, nodename) (node_memory_MemTotal_bytes{cluster="$cluster", job=~"$job"}
@@ -3856,9 +3869,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/cpuoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/cpuoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(round((1 - (avg(irate(node_cpu_seconds_total{cluster="$cluster", job=~"$job",
   mode="idle"}[5m]) * on(instance, pod) group_left(nodename) (worker_uname_info))
   by (job, nodename) )) * 100))
@@ -3904,14 +3919,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/diskoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/diskoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: max(round((sum(node_filesystem_size_bytes{cluster="$cluster", job=~"$job"} *
   on(instance, pod) group_left(nodename) (worker_uname_info)) by (job, nodename, device)
   - sum(node_filesystem_free_bytes{cluster="$cluster", job=~"$job"} * on(instance,
@@ -3959,9 +3975,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/networkoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/networkoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(sum(rate(node_network_transmit_errs_total{cluster="$cluster", job=~"$job",
   device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"} [5m]) * on(instance,
   pod) group_left(nodename) (worker_uname_info) ) by (job, nodename) + sum(rate(node_network_receive_errs_total{cluster="$cluster",
@@ -4005,11 +4023,13 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/memoryoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/memoryoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: max(round((1 - sum by (job, nodename) (node_memory_MemAvailable_bytes{cluster="$cluster",
   job=~"$job"} * on(instance, pod) group_left(nodename) (worker_uname_info)) / sum
   by (job, nodename) (node_memory_MemTotal_bytes{cluster="$cluster", job=~"$job"}
@@ -4032,7 +4052,8 @@ title: Most Utilized Node
 <table><tr><th>Property</th><th>Value</th></tr><tr><td>alert</td><td><div class='my-pre'><code>customLables:
   alertgroup: Cluster
 expr: round(sum(kube_node_info) by (cluster) / (sum(kube_node_info) by (cluster) +
-  sum(kube_node_spec_unschedulable) by (cluster) + sum(kube_node_status_condition{condition=~"DiskPressure|MemoryPressure|PIDPressure",
+  sum(kube_node_spec_unschedulable) by (cluster) + 
+  sum(kube_node_status_condition{condition=~"DiskPressure|MemoryPressure|PIDPressure",
   status=~"true|unknown"}) by (cluster) + sum(kube_node_status_condition{condition="Ready",
   status=~"false|unknown"}) by (cluster)) * 100)
 linkGetParams: var-cluster={{ $labels.cluster }}
@@ -4090,9 +4111,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: sum(sum(rate(node_network_transmit_errs_total{cluster="$cluster", job=~"$job",
   device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"} [5m]) * on(instance,
   pod) group_left(nodename) (master_uname_info) ) by (job, nodename) + sum(rate(node_network_receive_errs_total{cluster="$cluster",
@@ -4133,9 +4156,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: avg(round((1 - (avg(irate(node_cpu_seconds_total{cluster="$cluster", job=~"$job",
   mode="idle"}[5m]) * on(instance, pod) group_left(nodename) (master_uname_info))
   by (job, nodename) )) * 100))
@@ -4179,14 +4204,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: avg(round((sum(node_filesystem_size_bytes{cluster="$cluster", job=~"$job"} *
   on(instance, pod) group_left(nodename) (master_uname_info)) by (job, nodename, device)
   - sum(node_filesystem_free_bytes{cluster="$cluster", job=~"$job"} * on(instance,
@@ -4232,11 +4258,13 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: avg(round((1 - sum by (job, nodename) (node_memory_MemAvailable_bytes{cluster="$cluster",
   job=~"$job"} * on(instance, pod) group_left(nodename) (master_uname_info)) / sum
   by (job, nodename) (node_memory_MemTotal_bytes{cluster="$cluster", job=~"$job"}
@@ -4275,9 +4303,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/cpunamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: avg(round((1 - (avg(irate(node_cpu_seconds_total{cluster="$cluster", job=~"$job",
   mode="idle"}[5m]) * on(instance, pod) group_left(nodename) (worker_uname_info))
   by (job, nodename) )) * 100))
@@ -4321,14 +4351,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: avg(round((sum(node_filesystem_size_bytes{cluster="$cluster", job=~"$job"} *
   on(instance, pod) group_left(nodename) (worker_uname_info)) by (job, nodename, device)
   - sum(node_filesystem_free_bytes{cluster="$cluster", job=~"$job"} * on(instance,
@@ -4374,11 +4405,13 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/memorynamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: avg(round((1 - sum by (job, nodename) (node_memory_MemAvailable_bytes{cluster="$cluster",
   job=~"$job"} * on(instance, pod) group_left(nodename) (worker_uname_info)) / sum
   by (job, nodename) (node_memory_MemTotal_bytes{cluster="$cluster", job=~"$job"}
@@ -4419,9 +4452,11 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
+  url: 
+    /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to&var-instance=All
 - title: K8s Overview
-  url: /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/networknamespaceoverview?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: sum(sum(rate(node_network_transmit_errs_total{cluster="$cluster", job=~"$job",
   device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"} [5m]) * on(instance,
   pod) group_left(nodename) (worker_uname_info) ) by (job, nodename) + sum(rate(node_network_receive_errs_total{cluster="$cluster",
@@ -4487,11 +4522,10 @@ title: Proxy
 
 <table><tr><th>Property</th><th>Value</th></tr><tr><td>alert</td><td><div class='my-pre'><code>customLables:
   alertgroup: Cluster
-expr: "round(sum(kube_persistentvolumeclaim_status_phase{phase=\"Bound\"}) by (cluster)\
-  \ / (\nsum(kube_persistentvolumeclaim_status_phase{phase=\"Bound\"}) by (cluster)\
-  \ + sum(kube_persistentvolumeclaim_status_phase{phase=\"Pending\"}) by (cluster)\
-  \ +\nsum(kube_persistentvolumeclaim_status_phase{phase=\"Lost\"}) by (cluster)\n\
-  ) * 100)"
+expr: "round(sum(kube_persistentvolumeclaim_status_phase{phase=\"Bound\"}) by (cluster)
+  / (\nsum(kube_persistentvolumeclaim_status_phase{phase=\"Bound\"}) by (cluster)
+  + sum(kube_persistentvolumeclaim_status_phase{phase=\"Pending\"}) by (cluster) +\n\
+  sum(kube_persistentvolumeclaim_status_phase{phase=\"Lost\"}) by (cluster)\n) * 100)"
 linkGetParams: var-cluster={{ $labels.cluster }}
 message: PVC Bound Rate Low {{ $value }}%
 name: PVCBoundRateLow
@@ -4509,7 +4543,7 @@ thresholds:
 - title: K8s Overview
   url: /d/{}?var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: "round(sum(kube_persistentvolumeclaim_status_phase{cluster=\"$cluster\", phase=\"\
-  Bound\"}) / (\nsum(kube_persistentvolumeclaim_status_phase{cluster=\"$cluster\"\
+  Bound\"}) / (\nsum(kube_persistentvolumeclaim_status_phase{cluster=\"$cluster\"
   , phase=\"Bound\"}) + sum(kube_persistentvolumeclaim_status_phase{cluster=\"$cluster\"\
   , phase=\"Pending\"}) +\nsum(kube_persistentvolumeclaim_status_phase{cluster=\"\
   $cluster\", phase=\"Lost\"})\n) * 100) OR on() vector(-1)"
@@ -5360,7 +5394,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: Detail
-  url: /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 decimals: 0
 expr: bottomk(1, nginx_ingress_controller_ssl_expire_time_seconds{cluster="$cluster",
   %(job)s} - time()) OR on() vector(-100000000000000005366162204393472)
@@ -5668,7 +5703,8 @@ thresholds:
 
 <table><tr><th>Property</th><th>Value</th></tr><tr><td>alert</td><td><div class='my-pre'><code>customLables:
   alertgroup: ClusterApp
-expr: (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
+expr: (sum by (job, cluster) 
+  (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
   / sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   * 100) > 0 OR (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   + 100)
@@ -6200,7 +6236,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: Detail
-  url: /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nginxingress?var-job=%(job)s&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 decimals: 0
 expr: bottomk(1, nginx_ingress_controller_ssl_expire_time_seconds{cluster="$cluster",
   %(job)s} - time()) OR on() vector(-100000000000000005366162204393472)
@@ -6508,7 +6545,8 @@ thresholds:
 
 <table><tr><th>Property</th><th>Value</th></tr><tr><td>alert</td><td><div class='my-pre'><code>customLables:
   alertgroup: ClusterVMApp
-expr: (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
+expr: (sum by (job, cluster) 
+  (rate(flask_http_request_duration_seconds_count{job=~".+",status!~"[4-5].*"}[5m]))
   / sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   * 100) > 0 OR (sum by (job, cluster) (rate(flask_http_request_duration_seconds_count{job=~".+"}[5m]))
   + 100)
@@ -6667,36 +6705,36 @@ thresholds:
 </code></div>
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>expr:
-- "sum by (container, namespace, pod) ((kube_pod_container_status_terminated * 0 or\
-  \ kube_pod_container_status_terminated_reason{cluster=\"$cluster\", namespace=~\"\
-  $namespace\", pod=~\"$pod\", container=~\"$container\", reason=\"Completed\"}) *\
-  \ 1) + \nsum by (container, namespace, pod) (kube_pod_container_status_running{cluster=\"\
-  $cluster\"} * 2) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  ContainerCreating\"}) * 3) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  CrashLoopBackOff\"}) * 4) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  CreateContainerConfigError\"}) * 5) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  ErrImagePull\"}) * 6) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  ImagePullBackOff\"}) * 7) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  CreateContainerError\"}) * 8) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  InvalidImageName\"}) * 9) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting\
-  \ * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
-  CrashLoopBackOff\"}) * 10) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated\
-  \ * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
-  OOMKilled\"}) * 11) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated\
-  \ * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
-  Error\"}) * 12) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated\
-  \ * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
-  ContainerCannotRun\"}) * 13) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated\
-  \ * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
-  DeadlineExceeded\"}) * 14) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated\
-  \ * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
+- "sum by (container, namespace, pod) ((kube_pod_container_status_terminated * 0 or
+  kube_pod_container_status_terminated_reason{cluster=\"$cluster\", namespace=~\"\
+  $namespace\", pod=~\"$pod\", container=~\"$container\", reason=\"Completed\"}) *
+  1) + \nsum by (container, namespace, pod) (kube_pod_container_status_running{cluster=\"\
+  $cluster\"} * 2) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  ContainerCreating\"}) * 3) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  CrashLoopBackOff\"}) * 4) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  CreateContainerConfigError\"}) * 5) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  ErrImagePull\"}) * 6) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  ImagePullBackOff\"}) * 7) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  CreateContainerError\"}) * 8) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  InvalidImageName\"}) * 9) + \nsum by (container, namespace, pod) ((kube_pod_container_status_waiting
+  * 0 or kube_pod_container_status_waiting_reason{cluster=\"$cluster\", reason=\"\
+  CrashLoopBackOff\"}) * 10) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated
+  * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
+  OOMKilled\"}) * 11) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated
+  * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
+  Error\"}) * 12) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated
+  * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
+  ContainerCannotRun\"}) * 13) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated
+  * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
+  DeadlineExceeded\"}) * 14) + \nsum by (container, namespace, pod) ((kube_pod_container_status_terminated
+  * 0 or kube_pod_container_status_terminated_reason{cluster=\"$cluster\", reason=\"\
   Evicted\"}) * 15)"
 - sum by (container, namespace, pod) (kube_pod_container_status_restarts_total{cluster="$cluster",
   namespace=~"$namespace", pod=~"$pod", container=~"$container"})
@@ -6763,7 +6801,8 @@ styles:
 - alias: Container
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-container=${__cell_3}&var-namespace=${__cell_1}&var-pod=${__cell_2}&var-view=container&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-container=${__cell_3}&var-namespace=${__cell_1}&var-pod=${__cell_2}&var-view=container&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: container
 - alias: Namespace
   pattern: namespace
@@ -6804,10 +6843,11 @@ transformations:
   nodename)
 </code></div>
 </td></tr>
-<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: 
+  /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: "avg(round((1 - (avg by (instance, pod) (irate(node_cpu_seconds_total{cluster=\"\
-  $cluster\", job=~\"$job\", mode=\"idle\"}[5m])))) * 100)\n* on(instance, pod) group_left(nodename)\
-  \ \n   node_uname_info{cluster=\"$cluster\", nodename=~\"$instance\"}) by (nodename)"
+  $cluster\", job=~\"$job\", mode=\"idle\"}[5m])))) * 100)\n* on(instance, pod) group_left(nodename)
+  \n   node_uname_info{cluster=\"$cluster\", nodename=~\"$instance\"}) by (nodename)"
 fontColor: '#ffffff'
 global_thresholds:
 - color: '#56a64b'
@@ -6941,7 +6981,8 @@ styles:
 - alias: Namespace
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: namespace
 title: DaemonSets
 transformations:
@@ -7036,7 +7077,8 @@ styles:
 - alias: Namespace
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: namespace
 title: Deployments
 transformations:
@@ -7070,21 +7112,22 @@ transformations:
   nodename)
 </code></div>
 </td></tr>
-<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: 
+  /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: "max(round(\n(sum(node_filesystem_size_bytes{cluster=\"$cluster\", job=~\"$job\"\
   }) by (instance, device, pod) - sum(node_filesystem_free_bytes{cluster=\"$cluster\"\
   , job=~\"$job\"}) by (instance, device, pod)) /\n(sum(node_filesystem_size_bytes{cluster=\"\
   $cluster\", job=~\"$job\"}) by (instance, device, pod) - sum(node_filesystem_free_bytes{cluster=\"\
   $cluster\", job=~\"$job\"}) by (instance, device, pod) +\nsum(node_filesystem_avail_bytes{cluster=\"\
-  $cluster\", job=~\"$job\"}) by (instance, device, pod))\n * 100\n) * on(instance,\
-  \ pod) group_left(nodename) \n   node_uname_info{cluster=\"$cluster\", nodename=~\"\
+  $cluster\", job=~\"$job\"}) by (instance, device, pod))\n * 100\n) * on(instance,
+  pod) group_left(nodename) \n   node_uname_info{cluster=\"$cluster\", nodename=~\"\
   $instance\"}) by (nodename)"
 fontColor: '#ffffff'
 global_thresholds:
@@ -7118,14 +7161,14 @@ title: Disk per Node
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>expr:
 - "sum by (job_name, namespace) (clamp_max(kube_job_status_succeeded{cluster=\"$cluster\"\
-  , namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 1) * on(job_name, namespace)\
-  \ group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"$namespace\"\
+  , namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 1) * on(job_name, namespace)
+  group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"$namespace\"\
   , job_name=~\"$job_name\"} +\nsum by (job_name, namespace) (clamp_max(kube_job_status_active{cluster=\"\
-  $cluster\", namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 2) * on(job_name,\
-  \ namespace) group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"\
+  $cluster\", namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 2) * on(job_name,
+  namespace) group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"\
   $namespace\", job_name=~\"$job_name\"} +\nsum by (job_name, namespace) (clamp_max(kube_job_status_failed{cluster=\"\
-  $cluster\", namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 3) * on(job_name,\
-  \ namespace) group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"\
+  $cluster\", namespace=~\"$namespace\", job_name=~\"$job_name\"}, 1) * 3) * on(job_name,
+  namespace) group_left(owner_name) kube_job_owner{cluster=\"$cluster\", namespace=~\"\
   $namespace\", job_name=~\"$job_name\"}\n"
 sort:
   col: 3
@@ -7161,7 +7204,8 @@ styles:
 - alias: Namespace
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-namespace=$__cell&var-container=All&var-view=container&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-namespace=$__cell&var-container=All&var-view=container&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: namespace
 title: Jobs
 transformations:
@@ -7193,13 +7237,14 @@ transformations:
   nodename)
 </code></div>
 </td></tr>
-<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: 
+  /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: "avg(round((1 - (sum(node_memory_MemAvailable_bytes{cluster=\"$cluster\", job=~\"\
   $job\"}) by (instance, pod) / sum(node_memory_MemTotal_bytes{cluster=\"$cluster\"\
-  , job=~\"$job\"}) by (instance, pod) )) * 100)\n* on(instance, pod) group_left(nodename)\
-  \ \n   node_uname_info{cluster=\"$cluster\", nodename=~\"$instance\"}) by (nodename)"
+  , job=~\"$job\"}) by (instance, pod) )) * 100)\n* on(instance, pod) group_left(nodename)
+  \n   node_uname_info{cluster=\"$cluster\", nodename=~\"$instance\"}) by (nodename)"
 fontColor: '#ffffff'
 global_thresholds:
 - color: '#56a64b'
@@ -7230,7 +7275,8 @@ title: Memory per Node
   nodename)
 </code></div>
 </td></tr>
-<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+<tr><td>panel</td><td><div class='my-pre'><code>default_click_through: 
+  /d/nodeexporter?var-job=$job&var-instance=${__cell_name}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: "avg((sum(rate(node_network_transmit_errs_total{cluster=\"$cluster\", job=~\"\
   $job\", device!~\"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+\"}[5m])) \
   \ by (instance, pod) \n   + sum(rate(node_network_receive_errs_total{cluster=\"\
@@ -7370,7 +7416,8 @@ styles:
 - alias: Node
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-view=pod&var-instance=$__cell&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-view=pod&var-instance=$__cell&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: node
 title: Nodes
 </code></div>
@@ -7393,8 +7440,8 @@ title: Nodes
 <tr><td>panel</td><td><div class='my-pre'><code>expr:
 - "sum by (namespace, pod) (kube_pod_status_phase{cluster=\"$cluster\", namespace=~\"\
   $namespace\", phase=\"Running\"} * 1) +\nsum by (namespace, pod) (kube_pod_status_phase{cluster=\"\
-  $cluster\", namespace=~\"$namespace\", phase=\"Succeeded\"} * 2) +\nsum by (namespace,\
-  \ pod) (kube_pod_status_phase{cluster=\"$cluster\", namespace=~\"$namespace\", phase=\"\
+  $cluster\", namespace=~\"$namespace\", phase=\"Succeeded\"} * 2) +\nsum by (namespace,
+  pod) (kube_pod_status_phase{cluster=\"$cluster\", namespace=~\"$namespace\", phase=\"\
   Unknown\"} * 3) +\nsum by (namespace, pod) (kube_pod_status_phase{cluster=\"$cluster\"\
   , namespace=~\"$namespace\", phase=\"Failed\"} * 4) +\nsum by (namespace, pod) (kube_pod_status_phase{cluster=\"\
   $cluster\", namespace=~\"$namespace\", pod=~\"$pod\", phase=\"Pending\"} * 5)\n"
@@ -7433,7 +7480,8 @@ styles:
 - alias: Pod
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-container=All&var-view=pod&var-namespace=${__cell_1}&var-pod=${__cell_2}&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-container=All&var-view=pod&var-namespace=${__cell_1}&var-pod=${__cell_2}&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: pod
 title: Pods
 </code></div>
@@ -7506,7 +7554,8 @@ styles:
 - alias: PVC
   link: true
   linkTooltip: Detail
-  linkUrl: /d/persistentvolumes?var-namespace=${__cell_1}&var-pvc=${__cell_2}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/persistentvolumes?var-namespace=${__cell_1}&var-pvc=${__cell_2}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: persistentvolumeclaim
 - alias: Namespace
   pattern: namespace
@@ -7567,12 +7616,14 @@ styles:
 - alias: StatefulSet
   link: true
   linkTooltip: Detail
-  linkUrl: /d/statefulset?var-namespace=${__cell_1}&var-statefulset=${__cell_2}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/statefulset?var-namespace=${__cell_1}&var-statefulset=${__cell_2}&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: statefulset
 - alias: Namespace
   link: true
   linkTooltip: Detail
-  linkUrl: /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  linkUrl: 
+    /d/containerdetail?var-namespace=$__cell&var-pod=All&var-view=pod&var-search=&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
   pattern: namespace
 title: StatefulSets
 </code></div>
@@ -7632,7 +7683,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(round((1 - (avg(irate(node_cpu_seconds_total{job=~"$job", mode="idle"}[5m])
   * on(instance) group_left(nodename) (node_uname_info)) by (job, nodename) )) * 100))
 gridPos:
@@ -7674,14 +7726,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: max(round((sum(node_filesystem_size_bytes{job=~"$job"} * on(instance) group_left(nodename)
   (node_uname_info)) by (job, nodename, device) - sum(node_filesystem_free_bytes{job=~"$job"}
   * on(instance) group_left(nodename) (node_uname_info)) by (job, nodename, device))
@@ -7725,7 +7778,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: max(sum(rate(node_network_transmit_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}
   [5m]) * on(instance) group_left(nodename) (node_uname_info) ) by (job, nodename)
   + sum(rate(node_network_receive_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}[5m])
@@ -7766,9 +7820,10 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: max(round((1 - sum by (job, nodename) (node_memory_MemAvailable_bytes{job=~"$job"}
   * on(instance) group_left(nodename) (node_uname_info)) / sum by (job, nodename)
   (node_memory_MemTotal_bytes{job=~"$job"} * on(instance) group_left(nodename) (node_uname_info)))
@@ -7807,7 +7862,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: sum(sum(rate(node_network_transmit_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}
   [5m]) * on(instance, cluster) group_left(nodename) (node_uname_info) ) by (job,
   nodename) + sum(rate(node_network_receive_errs_total{job=~"$job", device!~"lo|veth.+|docker.+|flannel.+|cali.+|cbr.|cni.+|br.+"}[5m])
@@ -7846,7 +7902,8 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
 expr: avg(round((1 - (avg(irate(node_cpu_seconds_total{job=~"$job", mode="idle"}[5m])
   * on(instance, cluster) group_left(nodename) (node_uname_info)) by (job, nodename)
   )) * 100))
@@ -7883,14 +7940,15 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the disk utilization is calculated using the fraction:\n\
-  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>\
-  \ is reduced by  5% of the available disk capacity, because   \nthe file system\
-  \ marks 5% of the available disk capacity as reserved. \nIf less than 5% is free,\
-  \ using the remaining reserved space requires root privileges.\nAny non-privileged\
-  \ users and processes are unable to write new data to the partition. See the list\
-  \ of explicitly ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the disk utilization is calculated using the fraction:\n
+  ```\n<space used>/(<space used> + <space free>)\n```\nThe value of <space free>
+  is reduced by  5% of the available disk capacity, because   \nthe file system marks
+  5% of the available disk capacity as reserved. \nIf less than 5% is free, using
+  the remaining reserved space requires root privileges.\nAny non-privileged users
+  and processes are unable to write new data to the partition. See the list of explicitly
+  ignored mount points and file systems [here](https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/main/chart/values.yaml)"
 expr: round((sum(node_filesystem_size_bytes{job=~"$job"}) - sum(node_filesystem_free_bytes{job=~"$job"}))
   / (sum(node_filesystem_size_bytes{job=~"$job"}) - sum(node_filesystem_free_bytes{job=~"$job"})
   + sum(node_filesystem_avail_bytes{job=~"$job"})) * 100 > 0)
@@ -7928,9 +7986,10 @@ thresholds:
 </td></tr>
 <tr><td>panel</td><td><div class='my-pre'><code>dataLinks:
 - title: System Overview
-  url: /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
-description: "The percentage of the memory utilization is calculated by:\n```\n1 -\
-  \ (<memory available>/<memory total>)\n```"
+  url: 
+    /d/nodeexporter?var-job=$job&var-datasource=$datasource&var-cluster=$cluster&from=$__from&to=$__to
+description: "The percentage of the memory utilization is calculated by:\n```\n1 -
+  (<memory available>/<memory total>)\n```"
 expr: avg(round((1 - sum by (job, nodename, cluster) (node_memory_MemAvailable_bytes{job=~"$job"}
   * on(instance, cluster) group_left(nodename) (node_uname_info)) / sum by (job, nodename,
   cluster) (node_memory_MemTotal_bytes{job=~"$job"} * on(instance, cluster) group_left(nodename)
