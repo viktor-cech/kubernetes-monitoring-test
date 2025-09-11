@@ -47,3 +47,6 @@ Server has to be restarted to reload changes. After development is done, symlink
 # CI/CD
 Github workflow is used to regenerate documentation and deploy site to branch `gh-pages` if changes
 are made inside `docs` folder, any REAMDE file or in configuration files.
+
+
+TEST.1
